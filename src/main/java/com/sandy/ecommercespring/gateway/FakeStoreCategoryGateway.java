@@ -1,0 +1,36 @@
+package com.sandy.ecommercespring.gateway;
+
+import com.sandy.ecommercespring.dto.CategoryDTO;
+import com.sandy.ecommercespring.gateway.api.FakeStoreCategoryAPI;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class FakeStoreCategoryGateway implements ICategoryGateway {
+    private final FakeStoreCategoryAPI api;
+
+    public FakeStoreCategoryGateway(FakeStoreCategoryAPI api) {
+        this.api = api;
+    }
+
+    @Override
+    public List<CategoryDTO> getAllCategories() throws IOException {
+        // The Fake Store API returns a list of category names as strings, so we need to convert them to CategoryDTO objects
+        List<String> categories = api.getAllFakeCategories().execute().body();
+        //
+        if(categories == null) {
+            throw new IOException("Failed to fetch categories from Fake Store API");
+        }
+        // Convert the list of category names to a list of CategoryDTO objects
+        // We can use Java Streams to map each category name to a CategoryDTO object
+        // We will use the builder pattern to create CategoryDTO objects, which allows us to easily set the name property
+        // Finally, we will collect the results into a list and return it
+        return categories.stream()
+                .map(category -> CategoryDTO.builder()
+                        .name(category)
+                        .build())
+                .toList();
+    }
+}
