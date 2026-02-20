@@ -31,4 +31,9 @@ public class CategoryController {
         return categoryService.getProductsByCategory(categoryName);
     }
 
+    @GetMapping("/products/{productId}")
+    public ProductDTO getProductById(@PathVariable Long productId) throws IOException {
+        return categoryService.getProductById(productId);
+    }
+
 }

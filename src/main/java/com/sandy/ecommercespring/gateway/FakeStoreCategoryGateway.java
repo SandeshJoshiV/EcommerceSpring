@@ -46,4 +46,15 @@ public class FakeStoreCategoryGateway implements ICategoryGateway {
         return products;
     }
 
+    @Override
+    public ProductDTO getProductById(Long productId) throws IOException {
+        // The Fake Store API returns a product for a given product ID, so we can directly return the result as a ProductDTO object
+        // We will call the API method to get the product for the specified product ID and return the result
+        ProductDTO product = api.getFakeProductById(productId).execute().body();
+        if(product == null) {
+            throw new IOException("Failed to fetch product with ID: " + productId + " from Fake Store API");
+        }
+        return product;
+    }
+
 }

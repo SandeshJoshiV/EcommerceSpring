@@ -15,6 +15,9 @@ public interface FakeStoreCategoryAPI {
 
     @GET("products/category/{categoryName}")
     Call<List<ProductDTO>> getAllFakeProductsByCategory(@Path("categoryName") String categoryName) throws IOException;
+
+    @GET("products/{productId}")
+    Call<ProductDTO> getFakeProductById(@Path("productId") Long productId) throws IOException;
 }
 
 

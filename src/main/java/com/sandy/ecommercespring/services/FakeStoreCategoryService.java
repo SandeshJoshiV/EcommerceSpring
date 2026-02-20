@@ -27,4 +27,9 @@ public class FakeStoreCategoryService implements  ICategoryService {
     public List<ProductDTO> getProductsByCategory(String categoryName) throws IOException {
         return categoryGateway.getProductsByCategory(categoryName);
     }
+
+    @Override
+    public ProductDTO getProductById(Long productId) throws IOException {
+        return categoryGateway.getProductById(productId);
+    }
 }

@@ -9,4 +9,5 @@ import java.util.List;
 public interface ICategoryService {
     List<CategoryDTO> getAllCategories() throws IOException;
     List<ProductDTO> getProductsByCategory(String categoryName) throws IOException;
+    ProductDTO getProductById(Long productId) throws IOException;
 }
