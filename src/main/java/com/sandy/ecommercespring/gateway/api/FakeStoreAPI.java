@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.List;
 
 
-public interface FakeStoreCategoryAPI {
+public interface FakeStoreAPI {
     @GET("products/categories")
     Call<List<String>> getAllFakeCategories() throws IOException;
 

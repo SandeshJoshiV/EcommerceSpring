@@ -6,7 +6,7 @@ import com.sandy.ecommercespring.dto.ProductDTO;
 import java.io.IOException;
 import java.util.List;
 
-public interface ICategoryService {
+public interface IService {
     List<CategoryDTO> getAllCategories() throws IOException;
     List<ProductDTO> getProductsByCategory(String categoryName) throws IOException;
     ProductDTO getProductById(Long productId) throws IOException;

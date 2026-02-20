@@ -2,17 +2,17 @@ package com.sandy.ecommercespring.gateway;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
-import com.sandy.ecommercespring.gateway.api.FakeStoreCategoryAPI;
+import com.sandy.ecommercespring.gateway.api.FakeStoreAPI;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.util.List;
 
 @Component
-public class FakeStoreCategoryGateway implements ICategoryGateway {
-    private final FakeStoreCategoryAPI api;
+public class RetrofitFakeStoreGateway implements IGateway {
+    private final FakeStoreAPI api;
 
-    public FakeStoreCategoryGateway(FakeStoreCategoryAPI api) {
+    public RetrofitFakeStoreGateway(FakeStoreAPI api) {
         this.api = api;
     }
 

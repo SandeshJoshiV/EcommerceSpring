@@ -1,6 +1,6 @@
 package com.sandy.ecommercespring.configuration;
 
-import com.sandy.ecommercespring.gateway.api.FakeStoreCategoryAPI;
+import com.sandy.ecommercespring.gateway.api.FakeStoreAPI;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,10 +36,10 @@ public class RetrofitConfig {
     }
 
     @Bean
-    public FakeStoreCategoryAPI fakeStoreCategoryAPI(Retrofit retrofit){
+    public FakeStoreAPI fakeStoreCategoryAPI(Retrofit retrofit){
         // Create an implementation of the API endpoints defined by the FakeStoreCategoryAPI interface using the Retrofit instance
         // Retrofit will generate an implementation of the FakeStoreCategoryAPI interface at runtime, which we can then use to make API calls
-        return retrofit.create(FakeStoreCategoryAPI.class);
+        return retrofit.create(FakeStoreAPI.class);
 
     }
 }

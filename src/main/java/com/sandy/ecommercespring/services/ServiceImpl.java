@@ -2,18 +2,19 @@ package com.sandy.ecommercespring.services;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
-import com.sandy.ecommercespring.gateway.ICategoryGateway;
+import com.sandy.ecommercespring.gateway.IGateway;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.List;
 
 @Service
-public class FakeStoreCategoryService implements  ICategoryService {
+public class ServiceImpl implements IService {
 
-    private final ICategoryGateway categoryGateway;
+    private final IGateway categoryGateway;
 
-    public FakeStoreCategoryService(ICategoryGateway categoryGateway) {
+    public ServiceImpl(@Qualifier("retrofitFakeStoreGateway") IGateway categoryGateway) {
         this.categoryGateway = categoryGateway;
     }
 

@@ -2,7 +2,7 @@ package com.sandy.ecommercespring.controllers;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
-import com.sandy.ecommercespring.services.ICategoryService;
+import com.sandy.ecommercespring.services.IService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,11 +13,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/v1")
-public class CategoryController {
+public class EcommerceController {
 
-    private final ICategoryService categoryService;
+    private final IService categoryService;
 
-    public CategoryController(ICategoryService categoryService) {
+    public EcommerceController(IService categoryService) {
         this.categoryService = categoryService;
     }
 
