@@ -1,6 +1,7 @@
 package com.sandy.ecommercespring.gateway;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
+import com.sandy.ecommercespring.dto.ProductDTO;
 import com.sandy.ecommercespring.gateway.api.FakeStoreCategoryAPI;
 import org.springframework.stereotype.Component;
 
@@ -33,4 +34,16 @@ public class FakeStoreCategoryGateway implements ICategoryGateway {
                         .build())
                 .toList();
     }
+
+    @Override
+    public List<ProductDTO> getProductsByCategory(String categoryName) throws IOException {
+        // The Fake Store API returns a list of products for a given category, so we can directly return the result as a list of ProductDTO objects
+        // We will call the API method to get the products for the specified category and return the result
+        List<ProductDTO> products = api.getAllFakeProductsByCategory(categoryName).execute().body();
+        if(products == null) {
+            throw new IOException("Failed to fetch products for category: " + categoryName + " from Fake Store API");
+        }
+        return products;
+    }
+
 }

@@ -1,6 +1,7 @@
 package com.sandy.ecommercespring.services;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
+import com.sandy.ecommercespring.dto.ProductDTO;
 import com.sandy.ecommercespring.gateway.ICategoryGateway;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +16,15 @@ public class FakeStoreCategoryService implements  ICategoryService {
     public FakeStoreCategoryService(ICategoryGateway categoryGateway) {
         this.categoryGateway = categoryGateway;
     }
+
+
     @Override
     public List<CategoryDTO> getAllCategories() throws IOException {
         return categoryGateway.getAllCategories();
+    }
+
+    @Override
+    public List<ProductDTO> getProductsByCategory(String categoryName) throws IOException {
+        return categoryGateway.getProductsByCategory(categoryName);
     }
 }
