@@ -15,8 +15,10 @@ import java.util.List;
 
 @Component
 public class OkhttpFakeStoreGateway implements IGateway {
-
+    // Declare an OkHttpClient instance variable to be used for making HTTP requests
+    // We will inject the OkHttpClient bean into the constructor of this class
     private final OkHttpClient client;
+    // We will use the Gson library to parse the JSON responses from the Fake Store API and convert them to Java objects
     private final Gson gson = new Gson();
 
     public OkhttpFakeStoreGateway(OkHttpClient client) {

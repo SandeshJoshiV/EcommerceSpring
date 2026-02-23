@@ -14,7 +14,7 @@ public class ServiceImpl implements IService {
 
     private final IGateway categoryGateway;
 
-    public ServiceImpl(@Qualifier("retrofitFakeStoreGateway") IGateway categoryGateway) {
+    public ServiceImpl(@Qualifier("restTemplateFakeStoreGateway") IGateway categoryGateway) {
         this.categoryGateway = categoryGateway;
     }
 
