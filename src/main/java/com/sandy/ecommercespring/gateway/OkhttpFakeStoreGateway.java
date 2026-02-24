@@ -3,6 +3,7 @@ package com.sandy.ecommercespring.gateway;
 import com.google.gson.Gson;
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
+import com.sandy.ecommercespring.mappers.GetAllCategoriesMapper;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -54,11 +55,14 @@ public class OkhttpFakeStoreGateway implements IGateway {
 
         String json = response.body().string();
         String[] categories = gson.fromJson(json, String[].class);
-        return Arrays.stream(categories)
-                .map(category -> CategoryDTO.builder()
-                        .name(category)
-                        .build())
-                .toList();
+//        return Arrays.stream(categories)
+//                .map(category -> CategoryDTO.builder()
+//                        .name(category)
+//                        .build())
+//                .toList();
+        // We can use a mapper class to convert the array of category names to a list of CategoryDTO objects
+        // This allows us to keep the mapping logic separate from the gateway class and makes it easier to maintain and test
+        return GetAllCategoriesMapper.toCategoryDTOList(List.of(categories));
     }
 
     @Override

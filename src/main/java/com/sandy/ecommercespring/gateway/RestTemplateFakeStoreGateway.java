@@ -2,6 +2,7 @@ package com.sandy.ecommercespring.gateway;
 
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
+import com.sandy.ecommercespring.mappers.GetAllCategoriesMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -29,11 +30,14 @@ public class RestTemplateFakeStoreGateway implements IGateway {
         // We can use Java Streams to map each category name to a CategoryDTO object
         // We will use the builder pattern to create CategoryDTO objects, which allows us to easily set the name property
         // Finally, we will collect the results into a list and return it
-        return List.of(response).stream()
-                .map(category -> CategoryDTO.builder()
-                        .name(category)
-                        .build())
-                .toList();
+//        return List.of(response).stream()
+//                .map(category -> CategoryDTO.builder()
+//                        .name(category)
+//                        .build())
+//                .toList();
+        // We can also use a mapper class to convert the array of category names to a list of CategoryDTO objects,
+        // which can help to keep our code clean and maintainable
+        return GetAllCategoriesMapper.toCategoryDTOList(List.of(response));
     }
 
     @Override

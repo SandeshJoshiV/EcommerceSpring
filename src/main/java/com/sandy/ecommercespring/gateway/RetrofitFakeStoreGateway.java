@@ -3,6 +3,7 @@ package com.sandy.ecommercespring.gateway;
 import com.sandy.ecommercespring.dto.CategoryDTO;
 import com.sandy.ecommercespring.dto.ProductDTO;
 import com.sandy.ecommercespring.gateway.api.FakeStoreAPI;
+import com.sandy.ecommercespring.mappers.GetAllCategoriesMapper;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -28,11 +29,13 @@ public class RetrofitFakeStoreGateway implements IGateway {
         // We can use Java Streams to map each category name to a CategoryDTO object
         // We will use the builder pattern to create CategoryDTO objects, which allows us to easily set the name property
         // Finally, we will collect the results into a list and return it
-        return categories.stream()
-                .map(category -> CategoryDTO.builder()
-                        .name(category)
-                        .build())
-                .toList();
+//        return categories.stream()
+//                .map(category -> CategoryDTO.builder()
+//                        .name(category)
+//                        .build())
+//                .toList();
+        return GetAllCategoriesMapper.toCategoryDTOList(categories);
+
     }
 
     @Override
